@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --inkmind-navy: #101b32;
+  --inkmind-blue: #2457d6;
+  --inkmind-indigo: #5744bd;
+  --inkmind-border: #e2e8f0;
+  --inkmind-muted: #5b6576;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background: #f6f8fc;
+  }
+
+  body {
+    min-width: 320px;
+    color: #172033;
+    font-size: 15px;
+    line-height: 1.55;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    line-height: 1.2;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  a, button, input, textarea, select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(37 99 235 / 45%);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Smooth fade-in for page views and feedback */
+@keyframes inkmindFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: inkmindFadeUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.interactive-lift {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.interactive-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgb(16 27 50 / 9%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .interactive-lift,
+  .interactive-lift:hover {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}

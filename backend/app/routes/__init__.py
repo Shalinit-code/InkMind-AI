@@ -1,0 +1,1 @@
+# InkMind AI routes package
